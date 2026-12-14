@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /mnt/data/cfdw_phase67_work/build/linux-core-release
+Test project /mnt/data/cfdw_phase67_work/build/linux-core-release
+    Start 51: phase7_solver_process_control
+1/4 Test #51: phase7_solver_process_control .........   Passed    0.52 sec
+    Start 52: phase7_solver_wrapper_bash_syntax
+2/4 Test #52: phase7_solver_wrapper_bash_syntax .....   Passed    0.74 sec
+    Start 53: phase7_solver_wrapper_live_sync
+3/4 Test #53: phase7_solver_wrapper_live_sync .......   Passed    7.80 sec
+    Start 54: multiphase_ui_integration_structure
+4/4 Test #54: multiphase_ui_integration_structure ...   Passed    0.69 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   9.76 sec

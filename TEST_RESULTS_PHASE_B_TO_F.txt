@@ -1,0 +1,22 @@
+CFD Workbench — Integrated Phase B–F Validation
+Date: 2026-11-24
+Baseline: user-supplied benchmarks(3).zip / CFDWorkbenchNEW source tree
+
+DEBUG
+  Configure: cmake --preset linux-core-validation ............ PASS
+  Build:     cmake --build --preset linux-core-validation --parallel 4 ... PASS
+  Test:      ctest --test-dir build/linux-core-validation --output-on-failure --parallel 4
+  Result:    100% tests passed, 0 tests failed out of 49
+
+RELEASE
+  Configure: cmake --preset linux-core-release ............... PASS
+  Build:     cmake --build --preset linux-core-release --parallel 2 ... PASS
+  Test:      ctest --test-dir build/linux-core-release --output-on-failure --parallel 4
+  Result:    100% tests passed, 0 tests failed out of 49
+
+Target-machine limitations:
+  - No Windows MSVC 2022 / Qt 6.12 / VTK / OpenCASCADE SDK in this host.
+  - No WSL2 or OpenFOAM Foundation 14 runtime in this host.
+  - Therefore native GUI launch, VTK/ParaView interactive runtime, real foamPostProcess parsing,
+    and physical CFD benchmark runs were NOT executed here.
+  - CMake portable presets build/test the GUI-independent core only.

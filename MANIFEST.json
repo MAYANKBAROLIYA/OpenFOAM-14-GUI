@@ -1,0 +1,59 @@
+{
+  "package": "CFDWorkbench_0.8.0_Baseline_Preserved_Integrated_Source",
+  "application_version": "0.8.0",
+  "release_date": "2026-12-02",
+  "baseline_archive": "cfdworkbenchprev(1).zip",
+  "current_feature_archive": "cuuret.zip",
+  "release_type": "full cumulative source release with baseline-preserving repairs",
+  "source_inventory": {
+    "previous_baseline_files": 461,
+    "current_feature_archive_files": 486,
+    "final_release_files": 487,
+    "retained_baseline_files": 461,
+    "modified_retained_baseline_files": 28,
+    "added_files": 26
+  },
+  "preservation": {
+    "all_previous_baseline_files_retained": true,
+    "previous_source_files_removed": 0,
+    "solver_numerical_implementations_rewritten": false,
+    "existing_vtk_cad_render_pipeline_replaced": false
+  },
+  "scope": [
+    "Retain the cumulative Workbench modules and the current archive's blank OpenFOAM case scaffold, native settings synchronization and ShipMesher integration.",
+    "Accept either VTKConfig.cmake or vtk-config.cmake in Windows VTK SDK preflight scripts; keep the normal Windows GUI build configured with VTK required.",
+    "Keep the existing VTK CAD shading, normals, lighting, camera and orientation marker implementation.",
+    "Show imported/generated Gmsh and OpenFOAM meshes in the viewport automatically, with CAD available as a separately selectable layer.",
+    "Automatically import complete constant/polyMesh data after successful blockMesh, snappyHexMesh, extrudeMesh, createPatch, renumberMesh and transformPoints operations.",
+    "Prevent mesh-writing utilities from overlapping a background polyMesh import.",
+    "Keep Poiseuille GUI case-generation choices removed while preserving analytical regression tests.",
+    "Retain the no-VTK ResultsViewport linker stub overload for intentional fallback builds."
+  ],
+  "portable_validation": {
+    "compiler": "GCC 14.2.0",
+    "configuration": "Release",
+    "gui": "disabled",
+    "core_build": "passed",
+    "ctest": "69/69 passed across the 68-test main batch and separate long runner integration test",
+    "large_mesh_viewport_structure": "31/31 passed",
+    "generated_mesh_viewport_auto_load_structure": "passed",
+    "shipmesher_pytest": "9/9 passed",
+    "shipmesher_step_generation_smoke": "passed; 944 triangles; blockMeshDict and snappyHexMeshDict generated",
+    "actual_openfoam_runtime": "not run",
+    "windows_msvc_qt_vtk_gui": "not built in this host"
+  },
+  "target_machine_validation_required": [
+    "Windows MSVC 2022 + Qt 6.12 + existing Qt-enabled VTK 9.4 C++ SDK build, link and GUI launch",
+    "Native Windows OpenCASCADE STEP/CAD import",
+    "WSL2 OpenFOAM Foundation 14 blockMesh, snappyHexMesh, checkMesh and solver execution"
+  ],
+  "packaging": {
+    "archive_root": "project root; CMakeLists.txt is at archive root",
+    "contains_build_directory": false,
+    "contains_install_directory": false,
+    "contains_generated_test_builds": false,
+    "contains_python_cache": false,
+    "start_here": "FINAL_SOURCE_RELEASE_START_HERE.md",
+    "validation_report": "FINAL_REVIEW_AND_VALIDATION_2026-12-02.md"
+  }
+}

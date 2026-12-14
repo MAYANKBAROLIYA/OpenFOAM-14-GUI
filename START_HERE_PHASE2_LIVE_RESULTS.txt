@@ -1,0 +1,51 @@
+CFD WORKBENCH 0.8.0 — PHASE 2 LIVE RESULTS VISUALIZATION
+Continuation of the Phase 1 Geometry/Mesh viewport release.
+
+INSTALL AS AN OVERLAY
+1. Close CFD Workbench and any active CMake/Visual Studio build.
+2. Back up the current Phase 1 source folder and project/case data.
+3. Extract the CONTENTS of CFDWorkbench_Phase2_Live_Results_Overlay.zip directly
+   into C:\CFDWorkbench_Multiphase (or your existing project root).
+4. Preserve the `src/` and `tests/` folder structure and allow the listed files
+   to overwrite. The overlay contains only Phase 2 code/test/documentation files.
+5. Do not replace your local build/ or install/ folders.
+
+WINDOWS BUILD AND TEST
+Open Visual Studio 2022 Developer PowerShell:
+
+  cd C:\CFDWorkbench_Multiphase
+  cmake --build .\build\windows-msvc2022 --config Release --parallel 2
+  ctest --test-dir .\build\windows-msvc2022 -C Release --output-on-failure
+  .\build\windows-msvc2022\Release\CFDWorkbench.exe
+
+Use the Qt 6.12 / VTK 9.4 paths already verified in the local CMake cache. Confirm
+that the CMake configuration has CFDWORKBENCH_BUILD_GUI=ON,
+CFDWORKBENCH_ENABLE_VTK=ON and CFDWORKBENCH_REQUIRE_VTK=ON. The portable build in
+the development host used GUI=OFF and VTK=OFF and therefore does not certify the
+Windows VTK GUI build.
+
+PHASE 2 CONTROLS
+- Results -> Live follow: follows new completed OpenFOAM times. Pause affects
+  only visualization; it does not pause or stop the OpenFOAM solver.
+- Update: 0.25 / 0.5 / 1 / 2 / 5 seconds. The first-result discovery timer uses
+  this same selected interval.
+- Quality: Performance / Balanced / High detail.
+- Field and time selectors keep the existing behavior. Selecting a historical
+  time disables Live follow until it is enabled again.
+- Surface-only is the intended large-mesh default. Full internal-volume fields
+  are prepared in the background when explicitly requested or when streamlines
+  need them.
+
+VALIDATION
+Portable GCC 14.2 Release core build: PASS.
+CTest: 65/65 PASS, run in bounded batches; the last mock-runner test was executed
+separately and passed. The mock runner uses fake Foundation commands and is not
+an actual CFD run.
+
+NOT YET VERIFIED IN THIS HOST
+- Windows MSVC / Qt 6.12 / VTK 9.4 GUI compilation and launch.
+- Real WSL2 OpenFOAM Foundation 14 live-result reading while foamRun runs.
+- Actual 7.5-million-cell FPS, RAM or GPU-memory measurements.
+
+Read docs/PHASE2_LIVE_RESULTS_VALIDATION.md for the feature matrix, validation
+commands, target-machine checks and explicit limits.

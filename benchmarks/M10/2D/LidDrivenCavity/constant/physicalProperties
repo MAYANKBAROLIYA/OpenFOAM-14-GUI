@@ -1,0 +1,13 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  CFD Workbench M10 benchmark: kinematic viscosity for Re=UL/nu=100
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties;
+}
+viscosityModel  constant;
+nu              0.01;

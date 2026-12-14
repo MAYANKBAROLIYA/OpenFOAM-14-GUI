@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-release
+Test project /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-release
+    Start 52: phase7_solver_wrapper_live_sync
+1/1 Test #52: phase7_solver_wrapper_live_sync ...   Passed    7.78 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   7.78 sec

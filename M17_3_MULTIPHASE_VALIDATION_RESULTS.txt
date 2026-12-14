@@ -1,0 +1,48 @@
+CFD WORKBENCH M17.3 MULTIPHASE WINDOWS BUILD REVIEW
+Date: 26 November 2026
+Source baseline: M17.3 / CFD Workbench 0.8.0
+Development: Phases 0-6 multiphase integration
+
+CHANGES IN THIS PACKAGE
+1. src/app/main_window.cpp
+   - Removed VOF/Eulerian monitor variables from the 2D-to-extruded single-phase branch, where those variables were out of scope.
+   - Kept the 2D branch's existing single-phase p/U fields, pressure field, and force-coefficient monitor behavior.
+   - Moved makeNumber before its first call in configurePhysics(), fixing MSVC C3861 and its cascading QFormLayout errors.
+2. src/ui/results_viewport_stub.cpp
+   - Defined ResultsViewport::VisualizationState for the no-VTK unique_ptr member.
+   - Implemented ResultsViewport::eventFilter(QObject*, QEvent*), fixing the latest LNK2001/LNK1120 failure.
+3. CMakePresets.json
+   - The Windows MSVC GUI preset now explicitly enables and requires Qt 6-enabled VTK. A missing/incompatible VTK SDK therefore fails at CMake configuration instead of silently building a non-rendering Results tab.
+4. CMakeLists.txt and tests/m17_3_windows_build_hotfix_structure_test.py
+   - Added a regression test for the 2D/3D variable scope, makeNumber declaration order, no-VTK stub completeness, and Windows VTK-required preset.
+
+PORTABLE VALIDATION PERFORMED IN THIS ENVIRONMENT
+Compiler: GCC 14.2.0
+CMake: 3.31.6
+GUI: OFF (Qt 6 SDK is not installed in this environment)
+
+Debug:
+- CMake configure: passed.
+- Core build: passed (58 build steps).
+- CTest: 59/59 passed. Tests were run in bounded batches; the live-sync integration test was run separately.
+
+Release:
+- CMake configure: passed.
+- Core build: passed (58 build steps).
+- CTest: 59/59 passed. Tests were run in bounded batches; the live-sync integration test was run separately.
+
+The new M17.3 Windows hotfix structure test passed in both configurations.
+The VOF/Eulerian generator, project, solver-dispatch, monitoring, post-processing, visualization discovery, WSL wrapper, and benchmark harness tests are included in the 59-test suite.
+
+BUILD WARNINGS / ENVIRONMENT LIMITATIONS
+- OpenCASCADE was not installed in this Linux test environment. CMake therefore warned that native CAD import was disabled for these portable core-only builds. This is an environment limitation, not a source failure; the Windows target must have its OCCT SDK available to retain native CAD import.
+- GCC emitted missing-field-initializer warnings in tests/engineering_model_setup_tests.cpp for BoundaryPatch::entity_tags. They did not fail the build or tests.
+- Qt 6, VTK, Windows/MSVC, WSL2, and OpenFOAM Foundation 14 are not installed in this environment.
+
+NOT CLAIMED / REQUIRES THE TARGET WINDOWS MACHINE
+- MSVC compilation/link of the full Qt GUI.
+- Windows application startup and interactive GUI testing.
+- Compilation and runtime of src/ui/results_viewport_vtk.cpp with the user's Qt 6 / VTK 9.4 SDK.
+- Actual OpenFOAM Foundation 14 dictionary parsing, gmshToFoam/checkMesh, VOF hydrostatic/dam-break run, Eulerian bubble-column/fluidised-bed run, conservation, or numerical benchmark convergence.
+
+The Windows build instructions are in START_HERE_M17_3_MULTIPHASE_BUILD_FIX.txt. Use the windows-msvc2022 preset. It requires VTK to be found and avoids reusing the stale build cache that selected results_viewport_stub.cpp in the submitted log.

@@ -1,0 +1,74 @@
+CFD WORKBENCH 0.8.0 — PHASE A VTK RESULTS OVERLAY
+================================================
+
+PACKAGE TYPE
+------------
+This is a drop-in source overlay for the uploaded CFD Workbench 0.8.0 source
+checkpoint. It is not a complete application archive and does not contain a
+prebuilt Windows executable, Qt, VTK, OpenCASCADE, WSL, or OpenFOAM binaries.
+
+INSTALL
+-------
+1. Close every running CFDWorkbench.exe process.
+2. Back up the current working project, especially:
+     src/ui/results_viewport_vtk.cpp
+     tests/milestone8_visualization_structure_test.py
+3. Extract this ZIP into the project ROOT, preserving the relative directory
+   paths. The handoff's project root is:
+     C:\CFDWorkbenchNEW
+4. Allow the included full replacement files to overwrite matching paths.
+5. Do not delete the existing build directory, projects, cases, mesh data,
+   runtime DLLs, or unrelated source files.
+
+NATIVE WINDOWS RELEASE BUILD
+----------------------------
+Open Developer PowerShell for Visual Studio 2022 (x64) at the project root.
+The expected local dependencies from the handoff are Qt 6.12.0 MSVC 2022 x64,
+VTK 9.4.2 with Qt 6 support, and OpenCASCADE 7.9.3.
+
+cmake --preset windows-msvc2022 `
+  -DCFDWORKBENCH_BUILD_GUI=ON `
+  -DCFDWORKBENCH_ENABLE_VTK=ON `
+  -DCFDWORKBENCH_REQUIRE_VTK=ON `
+  -DCFDWORKBENCH_QT_ROOT="C:/Qt/6.12.0/msvc2022_64" `
+  -DQt6_DIR="C:/Qt/6.12.0/msvc2022_64/lib/cmake/Qt6" `
+  -DVTK_DIR="C:/VTK/install/lib/cmake/vtk-9.4"
+
+cmake --build --preset windows-release --parallel 2
+ctest --preset windows-release --parallel 2
+
+Do not use a Debug VTK/Qt runtime with the Release executable. Close the
+application before rebuilding to avoid a locked executable (LNK1104).
+
+CASE DIAGNOSTIC SCRIPT
+---------------------
+The new optional script requires Python with vtkOpenFOAMReader available.
+It does not modify the case. Example:
+
+python scripts/validate-vtk-openfoam-results.py `
+  "C:\path\to\OpenFOAM14_3D.foam" --times 0.01 0.02 0.03
+
+To inspect every time directory discovered by VTK:
+
+python scripts/validate-vtk-openfoam-results.py `
+  "C:\path\to\OpenFOAM14_3D.foam" --all-times
+
+The validator may return exit code 1 when it finds non-finite VTK arrays. That
+is an intentional diagnostic result, not an installation failure. Passing the
+VTK slice/contour check does not prove that the CFD solution is stable.
+
+RUNTIME CHECK
+-------------
+1. Open the uploaded flow-over-cylinder case.
+2. When the latest time fails, the time selector should still list the
+   discovered time directories. Select an earlier time such as 0.01 s.
+3. Confirm that the 3D result offers Mid-plane slice and Slice filled contours.
+4. Compare Pressure, Velocity magnitude, and Ux/Uy/Uz at the same time.
+5. Verify that an invalid/incomplete time does not replace the last valid
+   displayed frame.
+6. Verify the status line reports max |U| and warns when values are extreme.
+
+The uploaded case is numerically divergent. Do not use its late-time results
+as CFD validation or as evidence that the wake is physically correct. The
+Windows target-machine build and VTK 9.4.2 GUI runtime check are mandatory
+before treating this overlay as accepted on the user's machine.

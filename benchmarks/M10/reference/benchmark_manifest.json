@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "application_version": "0.8.0",
+  "openfoam_distribution": "OpenFOAM Foundation",
+  "openfoam_version": "14",
+  "benchmarks": [
+    {
+      "id": "lid_driven_cavity_2d_re100",
+      "dimension": 2,
+      "case": "benchmarks/M10/2D/LidDrivenCavity",
+      "mesh_cells": [
+        128,
+        128,
+        1
+      ],
+      "length_m": 1.0,
+      "height_m": 1.0,
+      "extrusion_m": 0.001,
+      "lid_speed_m_s": 1.0,
+      "kinematic_viscosity_m2_s": 0.01,
+      "reynolds_number": 100.0,
+      "reference": "Ghia, Ghia & Shin (1982), JCP 48(3), 387-411",
+      "reference_files": [
+        "benchmarks/M10/reference/ghia_re100_u.csv",
+        "benchmarks/M10/reference/ghia_re100_v.csv"
+      ],
+      "screening_tolerances": {
+        "centerline_rms_error_over_lid_speed": 0.1,
+        "centerline_max_abs_error_over_lid_speed": 0.2
+      }
+    },
+    {
+      "id": "poiseuille_channel_2d",
+      "dimension": 2,
+      "case": "examples/PoiseuilleChannel",
+      "mesh_cells": [
+        400,
+        40,
+        1
+      ],
+      "length_m": 2.0,
+      "height_m": 0.02,
+      "extrusion_m": 0.001,
+      "kinematic_viscosity_m2_s": 1e-05,
+      "kinematic_pressure_drop_m2_s2": 0.06,
+      "analytical_bulk_velocity_m_s": 0.1,
+      "analytical_peak_velocity_m_s": 0.15,
+      "reynolds_number_hydraulic_diameter": 400.0,
+      "screening_tolerances": {
+        "relative_profile_l2_error": 0.05,
+        "relative_bulk_velocity_error": 0.05,
+        "relative_peak_velocity_error": 0.05
+      }
+    },
+    {
+      "id": "square_duct_3d",
+      "dimension": 3,
+      "case": "benchmarks/M10/3D/SquareDuct",
+      "mesh_cells": [
+        120,
+        24,
+        24
+      ],
+      "length_m": 2.0,
+      "height_m": 0.02,
+      "width_m": 0.02,
+      "kinematic_viscosity_m2_s": 1e-05,
+      "kinematic_pressure_drop_m2_s2": 0.06,
+      "sample_x_m": 1.0,
+      "sample_z_m": 0.01,
+      "reference": "Fully developed rectangular-duct analytical Fourier-series solution",
+      "screening_tolerances": {
+        "relative_profile_l2_error": 0.1
+      }
+    },
+    {
+      "id": "dfg_cylinder_2d1_re20_optional",
+      "dimension": 2,
+      "case": "benchmarks/M10/2D/DFGCylinderRe20",
+      "mesh_source": "Gmsh 4.x, ASCII MSH 2.2, extruded one layer",
+      "domain_m": [
+        2.2,
+        0.41
+      ],
+      "cylinder_center_m": [
+        0.2,
+        0.2
+      ],
+      "cylinder_diameter_m": 0.1,
+      "extrusion_m": 0.001,
+      "mean_inlet_velocity_m_s": 0.2,
+      "maximum_inlet_velocity_m_s": 0.3,
+      "kinematic_viscosity_m2_s": 0.001,
+      "reynolds_number": 20.0,
+      "reference": "Sch\u00e4fer & Turek (1996), DFG/FeatFlow 2D-1 stationary case",
+      "reference_values": {
+        "Cd": 5.57953523384,
+        "Cl": 0.010618948146,
+        "delta_p": 0.11752016697
+      },
+      "screening_tolerances": {
+        "Cd_relative": 0.05,
+        "Cl_absolute": 0.005,
+        "delta_p_relative": 0.05
+      },
+      "optional": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+CFD Workbench M7 M5-M7 Completion Candidate — Validation Summary
+
+Starting checkpoint:
+  CFDWorkbench_M7_M1-M4_Completion_Candidate.zip
+  SHA-256: e772fd3bee74cff52e7136363cdebf9dec8bc00ad65b658fbdb0fee59be4a42b
+
+Portable Debug:
+  Build: PASS
+  CTest: 48/48 PASS (tests 1-24 and 25-48)
+
+Portable Release:
+  Build: PASS
+  CTest: 48/48 PASS (24 + 23 + final mock-runner integration 1)
+
+Focused checks:
+  Physics configuration: 98 checks, 0 failures
+  3D case generator: 118 contract checks passed
+  Engineering model persistence: 53 checks, 0 failures
+  Windows runtime deployment structure: 7/7 passed
+  M7 workspace/dictionary/task-routing structural checks: PASS
+
+Implemented scope:
+  M1 preservation/audit
+  M2 central tabbed workspace; bottom Console + Simulation Progress
+  M3 separate result tabs and VTK filled-band contour pipeline source repair
+  M4 actual-time-directory discovery, live-follow source path, stop and post-run playback source path
+  M5 Foundation 14 incompressibleFluid configuration extensions
+  M6 native dictionary names, leaf-task routing and isolated dictionary ownership
+  M7 runtime deployment CMake changes, validation script and regression coverage
+
+Not validated on this host:
+  Windows MSVC 2022 / Qt 6.12 / VTK 9.4 GUI compile and runtime
+  Actual VTK rendering of the user's cylinder case
+  Real Foundation 14 dictionary validation/checkMesh/foamRun execution
+  Live solver updates and stop/playback against a real running case
+  ParaView launch from the user's WSL distribution
+  Physical CFD benchmark run and quantitative comparison
+
+IMPORTANT:
+  This is an M7 completion candidate with portable Debug/Release tests passed.
+  It is NOT yet a fully validated Windows + Foundation 14 CFD release.
+  Use M7_TARGET_MACHINE_VALIDATION.md and scripts/validate-m7-windows.ps1 to
+  complete the target-machine gates. Structured turbulence support is limited
+  to the models documented in M7_M5-M7_COMPLETION_REPORT.md; other Foundation
+  14 models are not claimed as auto-generated/validated.

@@ -1,0 +1,33 @@
+HISTORICAL VERIFICATION NOTE: This Gmsh-driven CAD preview has been superseded by the independent OpenCASCADE workflow in docs/CAD_GEOMETRY_PREVIEW.md. Do not treat the old preview as current.
+
+CFD Workbench 0.8.0 — CAD Preview Runtime Fix Verification
+
+Source baseline: user-uploaded CFDWorkbench_0.8.0_CAD_PREVIEW_FIX.zip
+
+Changes:
+1. Gmsh section parser strips CRLF carriage returns.
+2. Parser accepts a leading UTF-8 BOM.
+3. CAD preview and full mesh generation request MSH 4.x and force Mesh.Binary=0 (ASCII).
+4. CAD preview validates output file presence and non-zero size before parsing.
+5. Mesh I/O regression test writes and parses a Gmsh 4.1 fixture using CRLF + UTF-8 BOM.
+
+Validation in this environment:
+- Linux portable core build: PASSED
+- CTest: 15/15 PASSED
+- CAD preview source-contract test: 12/12 PASSED
+- Mesh I/O test executable: 35 checks PASSED
+
+Not validated here:
+- Native Windows MSVC/Qt GUI rebuild
+- Actual Gmsh process invocation on user's Windows machine
+- Actual STEP and IGES previews using the user's CAD files
+
+Reason: this environment does not contain the user's Windows MSVC/Qt toolchain, Gmsh executable, or supplied STEP/IGES source files. The portable preset intentionally disables the GUI.
+
+Windows verification command (run from C:\CFDWorkbench\CFDWorkbench):
+  cmake --build .\build\windows-msvc2022 --config Debug --target CFDWorkbench --parallel 4
+  & ".\build\windows-msvc2022\Debug\CFDWorkbench.exe"
+
+Import one STEP file, then one IGES file. Expected Console output includes a non-zero preview file size and loaded point/surface-element counts. Expected viewport label: CAD PREVIEW / SURFACE WIREFRAME.
+
+This package fixes the current Gmsh-based CAD surface-preview handoff. It does NOT implement the separate OpenCASCADE-native BREP viewer, CAD shaded rendering, topology picking, or CAD editing.

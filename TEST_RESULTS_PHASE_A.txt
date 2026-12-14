@@ -1,0 +1,51 @@
+CFD WORKBENCH 0.8.0 — PHASE A TEST RESULTS
+==========================================
+
+SOURCE BASELINE
+---------------
+RELEASE_METADATA_M7_CANDIDATE.zip
+Application version: 0.8.0
+Metadata description: cumulative M0-M10 source checkpoint.
+
+PORTABLE CORE BUILD
+-------------------
+Configure: cmake -S . -B build/portable-validation -G Ninja -DCFDWORKBENCH_BUILD_GUI=OFF
+Build:     cmake --build build/portable-validation --parallel 4
+CTest:     ctest --test-dir build/portable-validation --output-on-failure -j 4
+Result:    48/48 tests passed.
+
+RELEASE CORE BUILD
+------------------
+Configure: cmake --preset linux-core-release
+Build:     cmake --build build/linux-core-release --parallel 4
+CTest:     ctest --test-dir build/linux-core-release --output-on-failure -j 4
+Result:    48/48 tests passed.
+
+ADDITIONAL CHECKS
+-----------------
+- tests/milestone8_visualization_structure_test.py: PASS
+- Python py_compile for the structure test and new validator: PASS
+- Python VTK runtime: VTK 9.6.2
+- VTK field + mid-plane + filled-contour pipeline at 0.01 s: PASS
+- VTK field + mid-plane + filled-contour pipeline at 0.02 s: PASS
+- VTK field + mid-plane + filled-contour pipeline at 0.03 s: PASS (warning: max|U| is 351,506 m/s)
+- Full time-directory scan: 36 times scanned; 8 times passed VTK field and
+  slice/contour checks (0.00 through 0.07 s); 28 later times failed due to
+  non-finite VTK field arrays. Latest finite-array time: 0.07 s, but the
+  maximum speed is approximately 2.65804e18 m/s and is physically unusable.
+
+NOT TESTED HERE
+---------------
+- Windows MSVC 2022 GUI build.
+- Qt 6.12 / VTK 9.4.2 source compile and runtime.
+- Target-machine GUI launch and rendering.
+- Stable real Foundation 14 cylinder simulation.
+- Physical CFD validation or benchmark comparison.
+
+BUILD NOTES
+-----------
+CMake warned that OpenCASCADE was not present in this Linux validation host;
+portable GUI-off tests were run without native CAD functionality. The Release
+core build emitted existing missing-initializer warnings for
+BoundaryPatch::entity_tags in tests/engineering_model_setup_tests.cpp; build
+completed successfully and the test passed.

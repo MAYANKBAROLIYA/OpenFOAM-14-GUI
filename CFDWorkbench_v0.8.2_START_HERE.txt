@@ -1,0 +1,61 @@
+CFD WORKBENCH v0.8.2 — LIVE FORCE MONITOR FIX
+============================================
+
+This is a FULL SOURCE UPDATE based on the supplied v0.8.1 archive.
+It is not a prebuilt EXE or installer.
+
+MAIN FIX
+--------
+The Force monitor now understands the real OpenFOAM Foundation 14 forces.dat
+layout. The default non-porous row contains 13 numeric values; when porous
+contributions are enabled it contains 19. CofR is metadata in the file header,
+not a numeric row column. Earlier parser logic expected a different legacy
+layout, which is why Cd/Cl could update while dimensional forces stayed blank.
+
+WHAT YOU WILL SEE
+-----------------
+A main viewport tab named "Forces (N)" plots:
+  - Pressure Fx, Fy, Fz
+  - Viscous Fx, Fy, Fz
+  - Porous Fx, Fy, Fz (when emitted)
+  - Total Fx, Fy, Fz and resultant |F|
+
+The same live monitor worker rescans coefficient and dimensional-force files
+every 2 seconds. A new force point appears after OpenFOAM writes its next
+forces.dat record (according to writeControl/writeTime and the case write
+schedule). Force is calculated from actual force vectors; it is not inferred
+from Cd or Cl.
+
+INSTALL / BUILD
+---------------
+1. Extract the ZIP to a NEW source folder. Keep your existing source folder as
+   a backup; do not extract over a running/installed application directory.
+2. Open Visual Studio 2022 Developer PowerShell with the configured Qt 6.12
+   MSVC 2022 x64 kit and Qt-enabled VTK 9.2+ SDK available.
+3. From the extracted project root run:
+
+   powershell -ExecutionPolicy Bypass -File scripts/build-test-windows.ps1 -Parallel 2
+
+4. Launch the resulting build/windows-msvc2022/Release/CFDWorkbench.exe.
+5. Generate/open a force-configured case and start a NEW solver run from this
+   rebuilt application.
+6. Open the "Forces (N)" main viewport tab.
+
+VERIFY THE CASE OUTPUT
+----------------------
+The active case should contain:
+  postProcessing/cfdwForces/<time>/forces.dat
+  postProcessing/cfdwForceCoeffs/<time>/forceCoeffs.dat
+
+If forceCoeffs.dat exists but cfdwForces/.../forces.dat does not, the case is
+writing coefficients only. Regenerate/update the monitor function objects with
+valid force patches, then start a new run. The Newton force chart intentionally
+stays unavailable rather than guessing force from coefficients.
+
+TEST STATUS
+-----------
+Portable Release build: PASS
+Release CTest: 66/66 PASS
+Windows Qt/VTK GUI build and real WSL OpenFOAM live run: NOT performed in this
+Linux host. See CFDWorkbench_v0.8.2_Live_Force_Monitor_Validation.md for exact
+validation evidence and limitations.

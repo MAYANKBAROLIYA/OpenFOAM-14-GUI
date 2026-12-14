@@ -1,0 +1,64 @@
+CFD WORKBENCH 0.8.0 — INTEGRATED SOURCE RELEASE
+================================================
+RELEASE DATE
+  2026-12-02
+
+SOURCE BASELINES
+  Previous/known-good Workbench: cfdworkbenchprev(1).zip
+  Current feature integration:    cuuret.zip
+
+RELEASE TYPE
+  Full cumulative source tree with baseline-preserving regression repairs.
+  The archive is rooted at the project directory (CMakeLists.txt at root).
+  It is not a prebuilt Windows executable.
+
+SOURCE INVENTORY (generated files/caches excluded)
+  - Previous baseline: 461 files
+  - Current feature archive: 486 files
+  - Final release: 487 files
+  - Final release changes 28 retained baseline files and adds 26 files.
+
+PRESERVATION
+  - All 461 files from the previous baseline source archive are retained.
+  - No previous source file was removed.
+  - The existing CAD/VTK material, lighting, normals, camera and orientation
+    rendering pipeline is retained; viewport changes are limited to mesh-layer
+    visibility and loading behavior.
+  - CFD numerical solvers and discretization implementations were not rewritten.
+
+FIXES AND INTEGRATION
+  - Windows VTK checks accept both VTKConfig.cmake and vtk-config.cmake. The
+    normal Windows build keeps VTK enabled and required; no VTK replacement is
+    requested.
+  - Imported/generated Gmsh and OpenFOAM meshes become visible automatically.
+  - Successful blockMesh, snappyHexMesh, extrudeMesh, createPatch, renumberMesh
+    and transformPoints operations trigger a background polyMesh import once
+    the required mesh files exist.
+  - Blank persistent OpenFOAM case scaffold and GUI settings synchronization
+    remain integrated with native dictionaries and backups.
+  - ShipMesher STEP-to-STL and snappyHexMesh case generation is integrated.
+  - Poiseuille GUI case-generation choices are removed; analytic regression
+    coverage remains.
+  - No-VTK results viewport linker stub overload remains available for
+    deliberate fallback builds.
+
+VALIDATION IN THIS ENVIRONMENT
+  - Linux Release C++ core build: PASS.
+  - CTest suite: 69/69 PASS across the bounded main batch and separate long
+    mock-runner integration test.
+  - Large-mesh viewport checks: 31/31 PASS.
+  - Generated-mesh viewport auto-load structural test: PASS.
+  - ShipMesher pytest: 9/9 PASS.
+  - ShipMesher STEP generation smoke run: PASS; 944 hull triangles and
+    blockMesh/snappyHexMesh dictionaries generated.
+  - Actual OpenFOAM blockMesh/snappyHexMesh/solver runtime: NOT RUN.
+
+TARGET-MACHINE VALIDATION STILL REQUIRED
+  - Windows MSVC 2022 + Qt 6.12 + the existing Qt-enabled VTK 9.4 C++ SDK build,
+    link and GUI launch.
+  - Native Windows OpenCASCADE/STEP CAD import.
+  - WSL2 OpenFOAM Foundation 14 mesh generation, checkMesh and solver execution.
+
+START HERE
+  FINAL_SOURCE_RELEASE_START_HERE.md
+  FINAL_REVIEW_AND_VALIDATION_2026-12-02.md

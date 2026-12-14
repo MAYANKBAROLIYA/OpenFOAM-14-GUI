@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repository_root="$(cd "$case_directory/../.." && pwd)"
+"$repository_root/scripts/validate-openfoam-case.sh" "$case_directory" --run

@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /mnt/data/cfdw_phase67_work/build/linux-core-validation
+Test project /mnt/data/cfdw_phase67_work/build/linux-core-validation
+    Start 51: phase7_solver_process_control
+1/2 Test #51: phase7_solver_process_control .......   Passed    0.52 sec
+    Start 52: phase7_solver_wrapper_bash_syntax
+2/2 Test #52: phase7_solver_wrapper_bash_syntax ...   Passed    0.92 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.44 sec

@@ -1,0 +1,6 @@
+# patchName	polyPatchType	engineeringPhysicalType
+inlet	patch	patch
+outlet	patch	patch
+walls	wall	wall
+cylinder	wall	wall
+frontAndBack	empty	empty

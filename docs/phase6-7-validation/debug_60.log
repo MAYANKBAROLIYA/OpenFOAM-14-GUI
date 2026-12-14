@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /mnt/data/cfdw_phase67_work/build/linux-core-validation
+Test project /mnt/data/cfdw_phase67_work/build/linux-core-validation
+    Start 60: milestone10_runner_mock_integration
+1/1 Test #60: milestone10_runner_mock_integration ...   Passed   14.15 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  14.15 sec

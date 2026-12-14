@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+rm -rf "$case_directory/constant/polyMesh" \
+       "$case_directory"/[1-9]* \
+       "$case_directory/log.blockMesh" \
+       "$case_directory/log.checkMesh" \
+       "$case_directory/log.foamRun"

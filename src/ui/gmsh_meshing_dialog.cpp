@@ -1,0 +1,124 @@
+#include "ui/gmsh_meshing_dialog.h"
+
+#include <QCheckBox>
+#include <QComboBox>
+#include <QDialogButtonBox>
+#include <QDoubleSpinBox>
+#include <QFormLayout>
+#include <QLabel>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+GmshMeshingDialog::GmshMeshingDialog(
+    const cfdworkbench::mesh::GmshMeshingOptions& initial,
+    QWidget* parent)
+    : QDialog(parent)
+{
+    setObjectName(QStringLiteral("gmshMeshingDialog"));
+    setWindowTitle(QStringLiteral("3D Mesh Settings"));
+    setModal(true);
+    resize(470, 420);
+
+    auto* layout = new QVBoxLayout(this);
+    auto* description = new QLabel(
+        QStringLiteral("Configure the Gmsh 3D volume-meshing controls. Values of zero leave the corresponding Gmsh automatic setting unchanged."), this);
+    description->setWordWrap(true);
+    layout->addWidget(description);
+
+    auto* form = new QFormLayout;
+    const auto makeSize = [&](double value, double maximum, int decimals) {
+        auto* spin = new QDoubleSpinBox(this);
+        spin->setRange(0.0, maximum);
+        spin->setDecimals(decimals);
+        spin->setSingleStep(decimals == 0 ? 1.0 : 0.001);
+        spin->setValue(value);
+        spin->setKeyboardTracking(false);
+        return spin;
+    };
+    m_minimumSize = makeSize(initial.minimum_element_size, 1.0e9, 6);
+    m_minimumSize->setObjectName(QStringLiteral("gmshMinimumElementSize"));
+    m_minimumSize->setToolTip(QStringLiteral("Minimum characteristic element size in model units. Zero means automatic."));
+    form->addRow(QStringLiteral("Minimum element size"), m_minimumSize);
+
+    m_maximumSize = makeSize(initial.maximum_element_size, 1.0e9, 6);
+    m_maximumSize->setObjectName(QStringLiteral("gmshMaximumElementSize"));
+    m_maximumSize->setToolTip(QStringLiteral("Maximum characteristic element size in model units. Zero means automatic."));
+    form->addRow(QStringLiteral("Maximum element size"), m_maximumSize);
+
+    m_sizeFactor = makeSize(initial.global_size_factor, 1000.0, 4);
+    m_sizeFactor->setMinimum(0.0001);
+    m_sizeFactor->setObjectName(QStringLiteral("gmshGlobalSizeFactor"));
+    m_sizeFactor->setToolTip(QStringLiteral("Scales the characteristic lengths produced by Gmsh's geometric and curvature size fields."));
+    form->addRow(QStringLiteral("Global size factor"), m_sizeFactor);
+
+    m_curvature = makeSize(initial.elements_per_2pi_curvature, 1000.0, 2);
+    m_curvature->setObjectName(QStringLiteral("gmshCurvatureRefinement"));
+    m_curvature->setToolTip(QStringLiteral("Elements per 2π radians for curvature-based sizing. Zero disables this control."));
+    form->addRow(QStringLiteral("Curvature elements / 2π"), m_curvature);
+
+    m_algorithm = new QComboBox(this);
+    m_algorithm->setObjectName(QStringLiteral("gmshAlgorithm3D"));
+    m_algorithm->addItem(QStringLiteral("Delaunay (general-purpose)"), static_cast<int>(cfdworkbench::mesh::GmshAlgorithm3D::Delaunay));
+    m_algorithm->addItem(QStringLiteral("Frontal (3D)"), static_cast<int>(cfdworkbench::mesh::GmshAlgorithm3D::Frontal));
+    m_algorithm->addItem(QStringLiteral("HXT (parallel/large meshes)"), static_cast<int>(cfdworkbench::mesh::GmshAlgorithm3D::Hxt));
+    const int algorithmIndex = m_algorithm->findData(static_cast<int>(initial.algorithm_3d));
+    if (algorithmIndex >= 0) m_algorithm->setCurrentIndex(algorithmIndex);
+    form->addRow(QStringLiteral("3D algorithm"), m_algorithm);
+
+    m_order = new QComboBox(this);
+    m_order->setObjectName(QStringLiteral("gmshElementOrder"));
+    m_order->addItem(QStringLiteral("First order (linear)"), 1);
+    m_order->addItem(QStringLiteral("Second order (quadratic)"), 2);
+    m_order->setCurrentIndex(initial.element_order == 2 ? 1 : 0);
+    form->addRow(QStringLiteral("Element order"), m_order);
+
+    m_endAxis = new QComboBox(this);
+    m_endAxis->setObjectName(QStringLiteral("gmshInletOutletAxis"));
+    m_endAxis->addItem(QStringLiteral("Do not classify ends automatically"), static_cast<int>(cfdworkbench::mesh::GmshEndAxis::None));
+    m_endAxis->addItem(QStringLiteral("X axis (min X inlet, max X outlet)"), static_cast<int>(cfdworkbench::mesh::GmshEndAxis::X));
+    m_endAxis->addItem(QStringLiteral("Y axis (min Y inlet, max Y outlet)"), static_cast<int>(cfdworkbench::mesh::GmshEndAxis::Y));
+    m_endAxis->addItem(QStringLiteral("Z axis (min Z inlet, max Z outlet)"), static_cast<int>(cfdworkbench::mesh::GmshEndAxis::Z));
+    const int axisIndex = m_endAxis->findData(static_cast<int>(initial.inlet_outlet_axis));
+    if (axisIndex >= 0) m_endAxis->setCurrentIndex(axisIndex);
+    form->addRow(QStringLiteral("Inlet / outlet axis"), m_endAxis);
+
+    m_optimize = new QCheckBox(QStringLiteral("Optimize generated mesh"), this);
+    m_optimize->setObjectName(QStringLiteral("gmshOptimizeMesh"));
+    m_optimize->setChecked(initial.optimize);
+    form->addRow(QString(), m_optimize);
+    layout->addLayout(form);
+
+    auto* limitation = new QLabel(
+        QStringLiteral("3D boundary-layer inflation is not generated by this settings profile. Use a dedicated extrusion/hex-prism workflow or a prepared .geo script when near-wall layers are required. The local quality checks are screening only; run OpenFOAM checkMesh before solving."), this);
+    limitation->setWordWrap(true);
+    limitation->setObjectName(QStringLiteral("gmshMeshingLimitations"));
+    layout->addWidget(limitation);
+
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    connect(buttons, &QDialogButtonBox::accepted, this, [this]() {
+        try {
+            (void)options();
+            accept();
+        } catch (const std::exception& error) {
+            QMessageBox::warning(this, QStringLiteral("Invalid Mesh Settings"), QString::fromUtf8(error.what()));
+        }
+    });
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    layout->addWidget(buttons);
+}
+
+cfdworkbench::mesh::GmshMeshingOptions GmshMeshingDialog::options() const
+{
+    cfdworkbench::mesh::GmshMeshingOptions value;
+    value.minimum_element_size = m_minimumSize->value();
+    value.maximum_element_size = m_maximumSize->value();
+    value.global_size_factor = m_sizeFactor->value();
+    value.elements_per_2pi_curvature = m_curvature->value();
+    value.algorithm_3d = static_cast<cfdworkbench::mesh::GmshAlgorithm3D>(m_algorithm->currentData().toInt());
+    value.element_order = m_order->currentData().toInt();
+    value.optimize = m_optimize->isChecked();
+    value.inlet_outlet_axis = static_cast<cfdworkbench::mesh::GmshEndAxis>(m_endAxis->currentData().toInt());
+    cfdworkbench::mesh::validateGmshMeshingOptions(value);
+    return value;
+}

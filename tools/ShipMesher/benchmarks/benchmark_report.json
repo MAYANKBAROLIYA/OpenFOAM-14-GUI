@@ -1,0 +1,76 @@
+{
+  "benchmark_scope": "Current v0.1 controller: STEP import + hull-face extraction + metre-scaled STL export + blockMesh/snappyHexMesh dictionary + diagnostics/report generation; excludes OpenFOAM meshing executable runtime.",
+  "benchmark_platform": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cadquery": "2.8.0",
+    "trimesh": "4.11.1",
+    "numpy": "2.3.5"
+  },
+  "results": {
+    "coarse": {
+      "background_cell_size_m": 2.5,
+      "base_cell_count_estimate": 21700,
+      "block_cells": {
+        "nx": 62,
+        "ny": 14,
+        "nz_lower": 16,
+        "nz_upper": 9
+      },
+      "hull_triangles": 944,
+      "generator_wall_time_seconds_samples": [
+        0.06658368900002642,
+        0.05689086999996107,
+        0.05864187000020138
+      ],
+      "median_generator_wall_time_seconds": 0.05864187000020138,
+      "snappy_max_global_cells": 2000000
+    },
+    "medium": {
+      "background_cell_size_m": 1.5,
+      "base_cell_count_estimate": 99840,
+      "block_cells": {
+        "nx": 104,
+        "ny": 24,
+        "nz_lower": 26,
+        "nz_upper": 14
+      },
+      "hull_triangles": 944,
+      "generator_wall_time_seconds_samples": [
+        0.057507312000097954,
+        0.05967092700007015,
+        0.058505999000090014
+      ],
+      "median_generator_wall_time_seconds": 0.058505999000090014,
+      "snappy_max_global_cells": 8000000
+    },
+    "fine": {
+      "background_cell_size_m": 1.0,
+      "base_cell_count_estimate": 325500,
+      "block_cells": {
+        "nx": 155,
+        "ny": 35,
+        "nz_lower": 39,
+        "nz_upper": 21
+      },
+      "hull_triangles": 944,
+      "generator_wall_time_seconds_samples": [
+        0.057009239000080925,
+        0.058577490000061516,
+        0.058280958000068495
+      ],
+      "median_generator_wall_time_seconds": 0.058280958000068495,
+      "snappy_max_global_cells": 20000000
+    }
+  },
+  "openfoam_executables_found": {
+    "blockMesh": null,
+    "surfaceCheck": null,
+    "snappyHexMesh": null,
+    "checkMesh": null
+  },
+  "validation": {
+    "pytest": "9 passed",
+    "openfoam_runtime": "not run"
+  }
+}

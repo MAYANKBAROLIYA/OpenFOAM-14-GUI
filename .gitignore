@@ -1,0 +1,52 @@
+# CMake and build outputs
+/build/
+/out/
+/install/
+/dist/
+/build-windows.log
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+.ninja_deps
+.ninja_log
+
+# IDE and user-local settings
+CMakeUserPresets.json
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# Compiler outputs
+*.obj
+*.o
+*.pch
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+
+# Test output
+Testing/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Python validation scripts
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Additional local packaging and test outputs
+/build*/
+/installer-output/
+/Testing/
+*.zip
+*.7z

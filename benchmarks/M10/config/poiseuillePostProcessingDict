@@ -1,0 +1,28 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object cfdworkbenchPostProcessingDict;
+}
+
+    cfdwLineSamples
+    {
+        type sets;
+        libs ("libsampling.so");
+        writeControl writeTime;
+        setFormat raw;
+        interpolationScheme cellPoint;
+        fields (U p);
+        sets
+        {
+            poiseuilleMidPlane
+            {
+                type uniform;
+                axis y;
+                start (1 0 0.0005);
+                end (1 0.02 0.0005);
+                nPoints 81;
+            }
+        }
+    }

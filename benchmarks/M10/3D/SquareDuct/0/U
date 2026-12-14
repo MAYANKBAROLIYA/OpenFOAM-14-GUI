@@ -1,0 +1,28 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  CFD Workbench M10 benchmark: 3D velocity field
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+dimensions      [velocity];
+internalField   uniform (0 0 0);
+boundaryField
+{
+    inlet
+    {
+        type            zeroGradient;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    walls
+    {
+        type            noSlip;
+    }
+}

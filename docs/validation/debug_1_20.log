@@ -1,0 +1,46 @@
+Internal ctest changing into directory: /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-portable
+Test project /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-portable
+      Start  1: core_contract
+ 1/20 Test  #1: core_contract ...............................   Passed    0.03 sec
+      Start  2: lid_driven_cavity_case_generator_contract
+ 2/20 Test  #2: lid_driven_cavity_case_generator_contract ...   Passed    0.01 sec
+      Start  3: cad_occt_python_fixture_validation
+ 3/20 Test  #3: cad_occt_python_fixture_validation ..........   Passed    2.11 sec
+      Start  4: phase1_source_structure
+ 4/20 Test  #4: phase1_source_structure .....................   Passed    0.77 sec
+      Start  5: phase2_project_structure
+ 5/20 Test  #5: phase2_project_structure ....................   Passed    0.70 sec
+      Start  6: phase3_openfoam_structure
+ 6/20 Test  #6: phase3_openfoam_structure ...................   Passed    0.76 sec
+      Start  7: phase4_case_generator_structure
+ 7/20 Test  #7: phase4_case_generator_structure .............   Passed    0.67 sec
+      Start  8: phase4_reference_case_structure
+ 8/20 Test  #8: phase4_reference_case_structure .............   Passed    0.64 sec
+      Start  9: phase5_mesh_integration_structure
+ 9/20 Test  #9: phase5_mesh_integration_structure ...........   Passed    0.64 sec
+      Start 10: phase6_physics_configuration_structure
+10/20 Test #10: phase6_physics_configuration_structure ......   Passed    0.63 sec
+      Start 11: phase7_solver_execution_structure
+11/20 Test #11: phase7_solver_execution_structure ...........   Passed    0.67 sec
+      Start 12: phase8_solver_monitoring_structure
+12/20 Test #12: phase8_solver_monitoring_structure ..........   Passed    0.77 sec
+      Start 13: milestone7_solver_monitoring_structure
+13/20 Test #13: milestone7_solver_monitoring_structure ......   Passed    0.67 sec
+      Start 14: milestone7_workspace_redesign_structure
+14/20 Test #14: milestone7_workspace_redesign_structure .....   Passed    0.65 sec
+      Start 15: milestone7_fvsolution_dynamic_editor
+15/20 Test #15: milestone7_fvsolution_dynamic_editor ........   Passed    0.69 sec
+      Start 16: milestone7_native_dictionary_editor
+16/20 Test #16: milestone7_native_dictionary_editor .........   Passed    0.88 sec
+      Start 17: milestone7_physics_scope_routing
+17/20 Test #17: milestone7_physics_scope_routing ............   Passed    0.70 sec
+      Start 18: m7_dictionary_scope_action_contract
+18/20 Test #18: m7_dictionary_scope_action_contract .........   Passed    0.78 sec
+      Start 19: windows_runtime_deployment_structure
+19/20 Test #19: windows_runtime_deployment_structure ........   Passed    0.77 sec
+      Start 20: milestone8_visualization_structure
+20/20 Test #20: milestone8_visualization_structure ..........   Passed    0.69 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =  14.26 sec

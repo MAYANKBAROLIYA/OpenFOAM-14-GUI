@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "openfoam": {
+    "distribution": "OpenFOAM Foundation",
+    "version": "14"
+  },
+  "geometry": {
+    "step_file": "../test_geometry/ship_cfd.stp",
+    "step_scale_to_m": 0.001,
+    "solid_index": 0,
+    "outer_face_tolerance_mm": 0.01,
+    "stl_linear_tolerance_m": 0.001,
+    "stl_angular_tolerance_rad": 0.1,
+    "selection_mode": "inner_faces_from_fluid_domain",
+    "expected_open_edge_plane": {
+      "axis": "y",
+      "value_m": 0.0
+    }
+  },
+  "domain": {
+    "bounds_m": {
+      "x_min": -80.0,
+      "x_max": 75.0,
+      "y_min": 0.0,
+      "y_max": 35.0,
+      "z_min": -35.0,
+      "z_max": 25.0
+    },
+    "waterline_z_m": 4.0,
+    "flow_axis": "x",
+    "flow_direction": -1,
+    "inlet_side": "max",
+    "bow_at": "max",
+    "patches": {
+      "water_inlet": "waterInlet",
+      "air_inlet": "airInlet",
+      "outlet": "outlet",
+      "symmetry": "symmetry",
+      "side": "side",
+      "bottom": "bottom",
+      "top": "top",
+      "hull": "hull"
+    },
+    "patch_types": {
+      "symmetry": "symmetryPlane",
+      "side": "wall",
+      "bottom": "wall",
+      "top": "wall"
+    }
+  },
+  "mesh": {
+    "preset": "medium",
+    "presets": {
+      "coarse": {
+        "background_cell_size_m": 2.5,
+        "hull_refinement_level": 3,
+        "bow_refinement_level": 3,
+        "stern_refinement_level": 3,
+        "waterline_refinement_level": 2,
+        "wake_refinement_level": 2,
+        "max_global_cells": 2000000
+      },
+      "medium": {
+        "background_cell_size_m": 1.5,
+        "hull_refinement_level": 4,
+        "bow_refinement_level": 4,
+        "stern_refinement_level": 4,
+        "waterline_refinement_level": 3,
+        "wake_refinement_level": 3,
+        "max_global_cells": 8000000
+      },
+      "fine": {
+        "background_cell_size_m": 1.0,
+        "hull_refinement_level": 5,
+        "bow_refinement_level": 5,
+        "stern_refinement_level": 5,
+        "waterline_refinement_level": 4,
+        "wake_refinement_level": 4,
+        "max_global_cells": 20000000
+      }
+    },
+    "max_local_cells": 250000,
+    "n_cells_between_levels": 2,
+    "wake": {
+      "length_m": 35.0,
+      "side_extension_m": 12.0,
+      "vertical_extension_m": 10.0
+    },
+    "end_refinement": {
+      "axial_length_m": 8.0,
+      "side_padding_m": 5.0,
+      "vertical_padding_m": 3.0
+    },
+    "waterline_refinement": {
+      "half_thickness_m": 2.0,
+      "longitudinal_padding_m": 10.0
+    },
+    "snapping": {
+      "enabled": true,
+      "n_smooth_patch": 3,
+      "tolerance": 2.0,
+      "n_solve_iter": 30,
+      "n_relax_iter": 5,
+      "n_feature_snap_iter": 10,
+      "resolve_feature_angle_deg": 30.0
+    },
+    "layers": {
+      "enabled": false,
+      "n_surface_layers": 5,
+      "first_layer_thickness_m": 0.0005,
+      "expansion_ratio": 1.2,
+      "min_thickness_m": 0.0001,
+      "n_grow": 1,
+      "feature_angle_deg": 60.0,
+      "n_layer_iter": 50
+    },
+    "location_in_mesh": null
+  },
+  "run": {
+    "run_openfoam": false,
+    "run_surface_check": true,
+    "run_check_mesh": true
+  },
+  "output_case_dir": "../generated_case"
+}

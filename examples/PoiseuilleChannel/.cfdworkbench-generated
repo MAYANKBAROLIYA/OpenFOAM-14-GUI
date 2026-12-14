@@ -1,0 +1,7 @@
+generator=CFDWorkbench
+generatorVersion=0.5.0
+openfoamFamily=Foundation
+openfoamVersion=14
+caseName=PoiseuilleChannel
+template=laminar2DChannel
+generationState=complete

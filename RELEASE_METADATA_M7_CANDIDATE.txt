@@ -1,0 +1,14 @@
+Product: CFD Workbench
+Delivery: M7 M5-M7 Completion Candidate
+Base application version: 0.8.0 (cumulative M0-M10 source checkpoint)
+Base source archive: CFDWorkbench_M7_M1-M4_Completion_Candidate.zip
+Base source SHA-256: e772fd3bee74cff52e7136363cdebf9dec8bc00ad65b658fbdb0fee59be4a42b
+Completed scope: M1 preservation/audit; M2 workspace; M3 result views; M4 live result/playback source implementation; M5 Foundation 14 configuration extensions; M6 task/tree action separation; M7 portable regression and Windows runtime-deployment source changes.
+Portable Debug validation: 48/48 CTest tests passed.
+Portable Release validation: 48/48 CTest tests passed (long mock-runner integration run separately).
+Focused M5/M6 evidence: physics configuration 98 checks/0 failures; 3D case generator 118 contract checks passed; engineering model persistence 53 checks/0 failures; deployment structure 7/7.
+Native Windows GUI: NOT COMPILED/LAUNCHED in this host (Qt/VTK SDK not installed).
+Real Foundation 14: NOT RUN in this host (WSL/OpenFOAM not installed).
+Actual VTK cylinder rendering and live transient run: NOT VALIDATED in this host.
+Physical CFD benchmark: NOT RUN; benchmark harness and analytical reference tests are not solver benchmark validation.
+Release classification: M7 completion candidate; final target-machine validation required. Do not label fully validated until the Windows/VTK/WSL/Foundation14 runbook has passed.

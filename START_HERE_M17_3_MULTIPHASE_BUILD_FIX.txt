@@ -1,0 +1,68 @@
+CFD WORKBENCH M17.3 — FOUNDATION 14 MULTIPHASE CORRECTIVE SOURCE RELEASE
+
+TARGET FOLDER
+  C:\CFDWorkbench_Multiphase
+
+EXTRACTION
+1. Close CFD Workbench and Visual Studio/CMake builds.
+2. Back up the current source tree and your project/case data.
+3. Extract the CONTENTS of the full-source ZIP directly into
+   C:\CFDWorkbench_Multiphase. The ZIP is rooted at CMakeLists.txt; do not
+   create another nested project folder.
+4. Allow source files to be overwritten. The archive does not contain build/,
+   install/, generated results or local project data.
+
+RECOMMENDED AUTOMATED WINDOWS BUILD + TEST
+Open Visual Studio 2022 Developer PowerShell:
+
+  cd C:\CFDWorkbench_Multiphase
+  .\scripts\build-test-windows.ps1 -Parallel 2 `
+    -QtRoot "C:/Qt/6.12.0/msvc2022_64" `
+    -VtkDir "C:/VTK/install/lib/cmake/vtk-9.4"
+
+Add -Launch to the script command to launch the application after build and
+CTest pass. Adjust the SDK paths only when the installed package directories
+differ on your machine.
+
+MANUAL WINDOWS BUILD + TEST
+
+  cmake -S . -B build\windows-msvc2022 `
+    -G "Visual Studio 17 2022" -A x64 `
+    -DCFDWORKBENCH_BUILD_GUI=ON `
+    -DCFDWORKBENCH_ENABLE_VTK=ON `
+    -DCFDWORKBENCH_REQUIRE_VTK=ON `
+    -DCFDWORKBENCH_QT_ROOT="C:/Qt/6.12.0/msvc2022_64" `
+    -DQt6_DIR="C:/Qt/6.12.0/msvc2022_64/lib/cmake/Qt6" `
+    -DVTK_DIR="C:/VTK/install/lib/cmake/vtk-9.4"
+
+  # Build ALL targets, including the individual CTest executables:
+  cmake --build build\windows-msvc2022 --config Release --parallel 2
+
+  ctest --test-dir build\windows-msvc2022 -C Release --output-on-failure
+
+  .\build\windows-msvc2022\Release\CFDWorkbench.exe
+
+IMPORTANT
+- Do not build only --target CFDWorkbench and then run CTest. CTest targets
+  are separate executables; they must be built before they can run.
+- CMake must report a Qt 6-enabled VTK installation and compile
+  results_viewport_vtk.cpp, not the no-VTK fallback stub.
+- The supplied Windows logs show OpenCASCADE 7.9.3 was already auto-detected.
+  Do not force an OpenCASCADE_DIR guess. Add -OpenCASCADEDir or
+  -DOpenCASCADE_DIR only if CMake cannot auto-detect it, pointing to the actual
+  directory containing OpenCASCADEConfig.cmake.
+- Keep VTK_DIR and Qt6_DIR matching your actual SDK installation.
+- Run the target machine's Windows build and WSL/OpenFOAM acceptance tests.
+  Portable test results below do not certify the Qt GUI or CFD runtime.
+
+PORTABLE VALIDATION COMPLETED FOR THIS SOURCE REVISION
+- GCC 14.2 Release core build: passed, GUI disabled.
+- Release CTest: 63/63 passed.
+
+UNVERIFIED TARGET-MACHINE ITEMS
+- Windows MSVC 2022 + Qt 6 + VTK GUI build/link and interactive startup.
+- WSL2 OpenFOAM Foundation 14 case parsing and foamRun/foamPostProcess/checkMesh.
+- Actual VOF/Eulerian hull force histories and numerical validation.
+
+See docs/M17_3_CORRECTIVE_RELEASE_VALIDATION.md for all changes and validation
+boundaries.

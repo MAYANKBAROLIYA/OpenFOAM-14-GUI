@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-portable
+Test project /mnt/data/work_mphase/CFDWorkbench_M17.3_Phases0-3_VOF/build-portable
+      Start 41: two_d_mesh_extruder_contract
+ 1/11 Test #41: two_d_mesh_extruder_contract ........   Passed    0.03 sec
+      Start 42: three_d_case_generator_contract
+ 2/11 Test #42: three_d_case_generator_contract .....   Passed    0.55 sec
+      Start 43: multiphase_vof_contract
+ 3/11 Test #43: multiphase_vof_contract .............   Passed    0.05 sec
+      Start 44: multiphase_eulerian_contract
+ 4/11 Test #44: multiphase_eulerian_contract ........   Passed    0.10 sec
+      Start 45: engineering_model_setup_contract
+ 5/11 Test #45: engineering_model_setup_contract ....   Passed    0.01 sec
+      Start 46: solver_execution_contract
+ 6/11 Test #46: solver_execution_contract ...........   Passed    0.09 sec
+      Start 47: solver_monitoring_contract
+ 7/11 Test #47: solver_monitoring_contract ..........   Passed    0.02 sec
+      Start 48: visualization_case_contract
+ 8/11 Test #48: visualization_case_contract .........   Passed    0.03 sec
+      Start 49: post_processing_contract
+ 9/11 Test #49: post_processing_contract ............   Passed    0.03 sec
+      Start 50: phase7_solver_process_control
+10/11 Test #50: phase7_solver_process_control .......   Passed    0.52 sec
+      Start 51: phase7_solver_wrapper_bash_syntax
+11/11 Test #51: phase7_solver_wrapper_bash_syntax ...   Passed    0.92 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   2.36 sec

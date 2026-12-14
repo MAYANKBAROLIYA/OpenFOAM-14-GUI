@@ -1,0 +1,5 @@
+Internal ctest changing into directory: build/linux-core-release
+Test project build/linux-core-release
+Start 53: phase7_solver_wrapper_live_sync
+1/1 Test #53: phase7_solver_wrapper_live_sync ... Passed (7.80 sec)
+100% tests passed, 0 tests failed out of 1

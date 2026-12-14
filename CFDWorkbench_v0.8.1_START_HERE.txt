@@ -1,0 +1,51 @@
+CFD WORKBENCH 0.8.1 — STREAMLINE / VECTOR / FORCE HOTFIX
+=======================================================
+
+PACKAGE
+-------
+Full source archive based on the supplied benchmarks(20261130-115358).zip.
+This is not a prebuilt Windows executable or installer.
+
+WHAT WAS FIXED
+--------------
+1. Vector glyphs now sample the prepared internal-volume velocity field, rather
+   than the exterior surface where no-slip wall velocity can make arrows appear
+   missing. Vector scaling uses internal-volume velocity statistics.
+2. Streamlines use the same prepared internal-volume point data and trigger
+   asynchronous internal-field preparation when selected.
+3. The mesh becomes translucent in vector/streamline workspaces so interior
+   arrows and paths are not occluded. Scalar workspaces restore full opacity.
+4. Selecting vectors/streamlines from Boundary patches only first restores the
+   normal Surface result representation, because a boundary-only snapshot has
+   no interior volume data.
+4. The force monitor now calculates and plots actual total Fx, Fy, Fz and |F|
+   from pressure + viscous + optional porous vectors in forces.dat. Cd/Cl-only
+   coefficient data is not converted into estimated force values.
+
+VALIDATION
+----------
+- GCC 14.2 Debug portable core build: PASS
+- Debug CTest: 66/66 PASS
+- GCC 14.2 Release portable core build: PASS
+- Release CTest: 66/66 PASS
+- Release parser benchmark: 78,485.50 lines/s on 400,000 synthetic lines
+- Release case-inspection benchmark: 1,124.79 inspections/s with 1,000 time dirs
+- Force-resultant numeric regression tests: PASS
+
+IMPORTANT LIMITATION
+--------------------
+This host did not have Qt 6.12 or VTK. The Windows GUI was not compiled or
+launched here, so VTK arrow/streamline appearance and the Qt force panel still
+need validation on the Windows development machine. No real OpenFOAM ship-CFD
+accuracy/convergence benchmark was performed. See
+CFDWorkbench_v0.8.1_Streamline_Vector_Force_Validation.md.
+
+WINDOWS BUILD / TEST
+--------------------
+Open a Visual Studio Developer PowerShell with the required Qt 6.12 MSVC kit,
+Qt-enabled VTK 9.2+ and OpenCASCADE installed, then run:
+
+  powershell -ExecutionPolicy Bypass -File scripts/build-test-windows.ps1 -Parallel 2
+
+The script configures the Windows GUI build, requires VTK, builds all targets,
+runs CTest and verifies the application executable exists.

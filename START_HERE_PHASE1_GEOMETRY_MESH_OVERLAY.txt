@@ -1,0 +1,39 @@
+CFD WORKBENCH 0.8.0 / M17.3 — PHASE 1 GEOMETRY + MESH VIEWPORT OVERLAY
+
+BASELINE
+  The supplied working source archive: benchmarks(20261129-135048).zip
+
+INSTALL
+1. Close CFD Workbench and Visual Studio/CMake build processes.
+2. Back up your current source tree and project/case data.
+3. Extract this ZIP's CONTENTS directly into the existing project root,
+   preserving folder paths and allowing source/test/doc files to overwrite.
+4. Do not extract into a new nested folder. The overlay intentionally does not
+   contain build/, install/, project folders or result cases.
+
+WINDOWS BUILD (use the existing Qt 6.12 / VTK 9.4.2 build configuration)
+  cmake --build .\build\windows-msvc2022 --config Release --parallel 2
+  ctest --test-dir .\build\windows-msvc2022 -C Release --output-on-failure
+  .\build\windows-msvc2022\Release\CFDWorkbench.exe
+
+CMake should report: VTK 9.4.2 with Qt 6 enabled. The VTK-enabled build selects
+src/ui/viewport_placeholder_vtk.cpp for the Geometry/Mesh viewport. Do not
+configure with CFDWORKBENCH_ENABLE_VTK=OFF if you want the GPU renderer.
+
+VIEWPORT CONTROLS
+  View: CAD only / Mesh only / CAD + Mesh / Hidden
+  CAD: Shaded / Wireframe / Shaded + edges
+  Mesh: Shaded + edges / Wireframe / Shaded
+  Camera: Isometric / Front / Back / Left / Right / Top / Bottom; Fit
+
+Mesh visibility starts hidden (or CAD-only when CAD is loaded). Mesh surface
+preparation runs only after you choose Mesh only or CAD + Mesh. Three-dimensional
+volume meshes display their exterior boundary faces; internal faces are omitted.
+The original full mesh remains unchanged for OpenFOAM and mesh operations.
+
+VALIDATION LIMIT
+Portable GCC 14.2 Release core build: passed. CTest: all 64 tests passed (the
+last long-running test passed in a separate invocation). The Qt/VTK GUI translation
+unit and the 7.5-million-cell interactive benchmark were not compiled/run in this
+Linux host; target Windows build and acceptance are required. Details are in
+docs/PHASE1_GEOMETRY_MESH_RENDERING_VALIDATION.md.

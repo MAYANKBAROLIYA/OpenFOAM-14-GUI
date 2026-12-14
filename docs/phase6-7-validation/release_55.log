@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /mnt/data/cfdw_phase67_work/build/linux-core-release
+Test project /mnt/data/cfdw_phase67_work/build/linux-core-release
+    Start 55: phase6_shared_workflow_regression
+1/1 Test #55: phase6_shared_workflow_regression ...   Passed    0.75 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.76 sec

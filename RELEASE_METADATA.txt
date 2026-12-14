@@ -1,0 +1,73 @@
+CFD Workbench M17.3 / 0.8.0 — Foundation 14 Multiphase Corrective Source Release
+Package label: M17.3-foundation14-multiphase-corrective-source
+Application version: 0.8.0
+Delivery date: 2026-11-27
+Baseline: user-uploaded CFDWorkbench_LargeMesh_Performance_FULL_SOURCE(2).zip, used as the source baseline for this corrective release; inherited M17.3 / CFD Workbench 0.8.0 milestone history remains documented below.
+Authoritative baseline: user-supplied CFDWorkbench_LargeMesh_Performance_FULL_SOURCE(2).zip
+Architecture reference: inherited M17.3 phase handoff documentation included in the source tree
+Preservation rule: existing single-phase case generation remains on its original branch. VOF and Eulerian remain independent Foundation 14 model paths.
+Package type: complete root-level source release plus source overlay patch, extraction instructions, Windows all-target build/test script, regression tests and detailed validation handoff. This is not a prebuilt executable or a final friend installer.
+
+Phase 6 additions:
+- 2D planar mesh VOF/Eulerian case generation consumes the saved, validated one-cell Z extrusion automatically.
+- Separate VOF/Eulerian generators are called for planar and imported 3D multiphase cases; 2D single-phase still calls the original single-phase generator.
+- Planar gravity is kept in the XY plane; legacy (0,0,-9.81) default migrates to (0,-9.81,0).
+- For a 2D VOF box, extrusion Z bounds are taken from actual saved mesh bounds; users provide physical X/Y coordinates only.
+- Validated transient/PIMPLE case-dialog controls are persisted into project simulation setup for planar and imported-3D cases.
+- VOF and Eulerian solver result monitors retain both static p and reduced p_rgh; Eulerian phase alpha/U/e and alphaRhoPhi.<phase> flow metric are wired into shared monitoring.
+- Phase-aware hull forces/forceCoeffs now integrate reconstructed static p (not reduced p_rgh), retaining hydrostatic pressure contributions; VOF uses mixture U/rho and alpha.<phase> filtering, while Eulerian uses phase-qualified U.<phase>/rho.<phase>.
+- Eulerian generated-case markers participate in conversion helper refresh, checkMesh validation and solver preflight.
+- New multiphase case roots use project results/ folders, while native OpenFOAM time folders and postProcessing stay inside the case root for restartability.
+- Phase-fraction visualization provides blue-white-red palette, stable alpha range 0..1, and phase-specific U.<phase> vector/streamline field selection.
+
+Phase 7 additions:
+- scripts/build-test-windows.ps1 configures the Windows MSVC 2022/Qt 6/VTK build, requires VTK, builds all application and test targets before CTest, checks the executable, and optionally launches it.
+- START_HERE_PHASE6_7.txt documents root-level extraction and Windows/WSL validation.
+- docs/PHASE6-7_COMPLETION_HANDOFF.md and docs/PHASE6-7_VALIDATION_RESULTS.md record scope, exact evidence, limitations and target-machine acceptance steps.
+- Full source ZIP excludes build/, install/ and generated Python cache files to avoid replacing the user's local build and projects.
+
+Portable validation actually run in the development environment:
+- GCC 14.2 Debug configure/build: PASS (portable core; GUI disabled).
+- Debug CTest: 60/60 PASS.
+- GCC 14.2 Release configure/build: PASS (portable core; GUI disabled).
+- Release CTest: 60/60 PASS.
+- Phase 6 shared-workflow source guard, multiphase UI source-contract check and M17.3 Windows hotfix source guard: PASS.
+- VOF/Eulerian validation script bash -n: PASS.
+- Eulerian Foundation 14 validation script mock: PASS for mock script flow only; no real OpenFOAM was executed.
+
+Not verified in this host:
+- Windows/MSVC Qt 6 GUI build/link or GUI launch from this source revision.
+- VTK Results renderer compilation, phase-fraction rendering, phase vector glyphs/streamlines or interactive animation.
+- Actual WSL Foundation 14 gmshToFoam, checkMesh or foamRun.
+- VOF dam-break/hydrostatic numerical runs, Eulerian reference cases, conservation, mesh/time-step convergence or ship-wave CFD benchmarks.
+
+Release status: Phase 6 portable integration/regression and Phase 7 source/build/test workflow are delivered. Final Windows/VTK and OpenFOAM numerical acceptance remains required before a final friend/distribution installer can be released.
+
+Documentation:
+- START_HERE_PHASE6_7.txt
+- docs/PHASE6-7_COMPLETION_HANDOFF.md
+- docs/PHASE6-7_VALIDATION_RESULTS.md
+- docs/PHASE0-7_HANDOFF.md
+- docs/PHASE0-7_FEATURE_STATUS_MATRIX.md
+
+
+Corrective release additions (27 November 2026):
+- SymmetryPlane patch-field normalization across 3D, VOF and Eulerian generated field dictionaries.
+- Foundation 14 VOF p_rgh pressure dimensions corrected to Pa and legacy kinematic-pressure project values migrated.
+- Multiphase forces/forceCoeffs GUI enablement and phase-aware dictionary generation using reconstructed static p, dotted phase-field names accepted by post-processing validation, and mandatory rhoInf reference normalisation for forceCoeffs.
+- Separate VOF mixture and multiphaseEuler phase momentum-transport model selections and generated turbulence dictionaries/fields.
+- Corrected viewport bounding-box edge initializer.
+- GCC 14.2 Release portable core build and 63/63 Release CTest tests passed. Windows Qt/VTK/OCCT GUI and real WSL Foundation 14 solver runs are explicitly not validated in this host.
+- See docs/M17_3_CORRECTIVE_RELEASE_VALIDATION.md.
+
+
+Phase 2 Live Results Visualization additions (29 November 2026):
+- First completed OpenFOAM result discovery and final post-exit discovery run in low-priority background workers.
+- VTK result reads, exterior-surface extraction, surface point-data conversion, mid-plane slice and display statistics run off the GUI thread.
+- Full internal-volume point-field preparation is deferred and asynchronous until required by the display mode or streamlines.
+- Live follow pause/resume affects only visualization; configurable update cadence is 0.25/0.5/1/2/5 seconds and shared by first-result discovery and snapshot polling.
+- Latest-frame pending-slot coalescing and post-read case reinspection reject obsolete snapshots; prior frame and camera are retained.
+- Quality presets control VTK LOD interaction/still update behavior. Common p, p_rgh, U, turbulence, phase and thermal fields are discovered.
+- Portable GCC 14.2 Release core build passed; CTest 65/65 passed in bounded batches, including the separately run fake Foundation runner integration test.
+- The host did not have the Windows Qt/VTK SDK. Windows GUI build, real WSL OpenFOAM live visualization and measured 7.5-million-cell performance remain unverified target-machine acceptance items.
+- See docs/PHASE2_LIVE_RESULTS_VALIDATION.md and START_HERE_PHASE2_LIVE_RESULTS.txt.

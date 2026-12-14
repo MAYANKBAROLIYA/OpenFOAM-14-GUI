@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /mnt/data/cfdw_phase67_work/build/linux-core-release
+Test project /mnt/data/cfdw_phase67_work/build/linux-core-release
+    Start 56: eulerian_foundation14_validation_script_syntax
+1/4 Test #56: eulerian_foundation14_validation_script_syntax ...   Passed    0.00 sec
+    Start 57: eulerian_foundation14_validation_script_mock
+2/4 Test #57: eulerian_foundation14_validation_script_mock .....   Passed    0.09 sec
+    Start 58: milestone9_post_processing_structure
+3/4 Test #58: milestone9_post_processing_structure .............   Passed    0.67 sec
+    Start 59: milestone10_benchmark_harness
+4/4 Test #59: milestone10_benchmark_harness ....................   Passed    6.84 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   7.60 sec

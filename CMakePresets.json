@@ -1,0 +1,116 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-msvc2022",
+      "displayName": "Windows — Visual Studio 2022 x64",
+      "description": "Primary Windows build. Uses the MSVC 2022 v143 toolset and the installed Qt 6.12 MSVC kit.",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/windows-msvc2022",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/windows-msvc2022",
+        "CFDWORKBENCH_BUILD_GUI": "ON",
+        "BUILD_TESTING": "ON",
+        "CFDWORKBENCH_ENABLE_VTK": "ON",
+        "CFDWORKBENCH_REQUIRE_VTK": "ON"
+      }
+    },
+    {
+      "name": "linux-core-validation",
+      "displayName": "Linux — portable C++ foundation checks",
+      "description": "Builds and tests the dependency-free C++ foundation. The Qt GUI is deliberately disabled because this validation environment does not contain the Qt SDK.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-core-validation",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CFDWORKBENCH_BUILD_GUI": "OFF",
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "linux-core-release",
+      "displayName": "Linux — portable C++ foundation checks (Release)",
+      "description": "Release-mode build and test of the dependency-free C++ foundation. The Qt GUI is deliberately disabled because the validation environment does not contain the Qt SDK.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-core-release",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CFDWORKBENCH_BUILD_GUI": "OFF",
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-msvc2022",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-msvc2022",
+      "configuration": "Release"
+    },
+    {
+      "name": "linux-core-validation",
+      "configurePreset": "linux-core-validation"
+    },
+    {
+      "name": "linux-core-release",
+      "configurePreset": "linux-core-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-msvc2022",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-msvc2022",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-core-validation",
+      "configurePreset": "linux-core-validation",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-core-release",
+      "configurePreset": "linux-core-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

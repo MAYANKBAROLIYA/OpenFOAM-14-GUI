@@ -1,0 +1,90 @@
+CFD WORKBENCH M17.3 / 0.8.0 — PHASE 6–7 SOURCE MILESTONE
+
+BASELINE
+  Source: user-supplied benchmarks(10).zip
+  Version: M17.3 / CFD Workbench 0.8.0
+  Purpose: Phase 6 shared VOF/Eulerian workflow integration and regression;
+           Phase 7 repeatable Windows source build/test package and handoff.
+
+EXTRACT OVER THE EXISTING PROJECT
+1. Close CFD Workbench and any active Visual Studio/CMake build.
+2. Back up C:\CFDWorkbench_Multiphase (or at least src/, tests/, scripts/,
+   CMakeLists.txt, CMakePresets.json, README.md and RELEASE_METADATA.txt).
+3. Extract the CONTENTS of this ZIP directly into:
+       C:\CFDWorkbench_Multiphase
+   CMakeLists.txt must be directly in that folder. Do not create an extra
+   nested project directory.
+4. Allow files to be overwritten. The archive excludes build/ and install/;
+   the source update does not replace your local .cfdw project folders.
+
+WINDOWS BUILD REQUIREMENTS
+  - Visual Studio 2022 / MSVC v143 x64 Developer PowerShell
+  - CMake 3.25+
+  - Qt 6.12 MSVC 2022 x64
+  - VTK 9.2+ compiled with Qt 6 and the same MSVC toolchain
+  - OpenCASCADE 7.9.x compatible with MSVC 2022 if native CAD import is required
+  - Existing WSL2 Ubuntu 24.04 / OpenFOAM Foundation 14 for actual solver runs
+
+BUILD + TEST THE GUI AND ALL TEST EXECUTABLES
+Open Visual Studio 2022 Developer PowerShell and run from the project root:
+
+  cd C:\CFDWorkbench_Multiphase
+  .\scripts\build-test-windows.ps1 `
+      -QtRoot "C:/Qt/6.12.0/msvc2022_64" `
+      -VtkDir "C:/path/to/Qt6-enabled-VTK/lib/cmake/vtk-9.4"
+
+The script configures a dedicated build/windows-msvc2022 directory, requires
+VTK, builds ALL targets (not only CFDWorkbench), and runs the complete Release
+CTest suite. This avoids CTest's earlier missing-test-executable / Not Run
+problem. Add -OpenCASCADEDir if your OpenCASCADEConfig.cmake directory is not
+already discoverable. Add -Launch to launch only after the build and tests pass.
+
+Equivalent explicit commands:
+
+  cmake --preset windows-msvc2022 `
+    -DCFDWORKBENCH_QT_ROOT="C:/Qt/6.12.0/msvc2022_64" `
+    -DQt6_DIR="C:/Qt/6.12.0/msvc2022_64/lib/cmake/Qt6" `
+    -DVTK_DIR="C:/path/to/Qt6-enabled-VTK/lib/cmake/vtk-9.4" `
+    -DCFDWORKBENCH_ENABLE_VTK=ON `
+    -DCFDWORKBENCH_REQUIRE_VTK=ON
+
+  cmake --build --preset windows-release --parallel 2
+  ctest --test-dir build/windows-msvc2022 -C Release --output-on-failure
+  .\build\windows-msvc2022\Release\CFDWorkbench.exe
+
+The Results renderer is VTK-backed. A build that compiles
+src/ui/results_viewport_stub.cpp is only a no-VTK fallback and does not test
+phase-fraction contours, vector glyphs or streamlines. This package's Windows
+preset deliberately fails configuration if a compatible VTK SDK is missing.
+
+PORTABLE TESTS
+Linux core Debug and Release configure/build and all 60 CTest tests passed in
+the development environment. Reproduce with:
+
+  cmake --preset linux-core-validation
+  cmake --build --preset linux-core-validation --parallel 4
+  ctest --test-dir build/linux-core-validation --output-on-failure
+
+  cmake --preset linux-core-release
+  cmake --build --preset linux-core-release --parallel 4
+  ctest --test-dir build/linux-core-release --output-on-failure
+
+These portable configurations have CFDWORKBENCH_BUILD_GUI=OFF. They do not
+compile MainWindow or the VTK renderer.
+
+FOUNDATION 14 TARGET VALIDATION
+After generating a VOF case:
+  bash scripts/validate-vof-foundation14.sh /path/to/vof/case
+
+After generating an Eulerian case:
+  bash scripts/validate-eulerian-foundation14.sh /path/to/eulerian/case
+
+Run these from the configured Ubuntu/WSL environment after Gmsh conversion.
+They perform a runtime smoke check, not full numerical certification. Phase
+conservation, alpha bounds under solution, mesh/time-step sensitivity, and
+reference comparisons still require explicit CFD test runs.
+
+SEE ALSO
+  docs/PHASE6-7_COMPLETION_HANDOFF.md
+  docs/PHASE6-7_VALIDATION_RESULTS.md
+  docs/PHASE0-7_FEATURE_STATUS_MATRIX.md

@@ -1,0 +1,9 @@
+CFD Workbench 0.8.0 M17.1.1 compile hotfix
+
+DIRECT OVERLAY: Extract the archive contents into the existing C:\CFDWorkbenchM17 directory and allow overwrite. The archive has no enclosing project folder.
+
+Corrections:
+1. src/ui/post_processing_widgets.cpp: fixed the missing closing parenthesis responsible for MSVC C2143 at the solver-running Animation status text.
+2. src/ui/physics_setup_dialog.cpp: changed QLatin1Char('\\n') to QLatin1Char('\n'). The previous multi-character literal caused MSVC C4305/C4309 and prevented the dictionary scanner from recognizing newline characters in // comments.
+
+All other source files are unchanged from M17.1. The remaining reported C4456/C4458/C4834 diagnostics are warnings and are not the reported syntax build blocker.

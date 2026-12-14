@@ -1,0 +1,56 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object cfdworkbenchPostProcessingDict;
+}
+
+    cfdwLineSamples
+    {
+        type sets;
+        libs ("libsampling.so");
+        writeControl writeTime;
+        setFormat raw;
+        interpolationScheme cellPoint;
+        fields (U p);
+        sets
+        {
+            wakeProfile
+            {
+                type uniform;
+                axis y;
+                start (0.5 0.02 0.0005);
+                end (0.5 0.39 0.0005);
+                nPoints 75;
+            }
+        }
+    }
+    cfdwForceCoeffs
+    {
+        type forceCoeffs;
+        libs ("libforces.so");
+        patches (cylinder);
+        rho rhoInf;
+        rhoInf 1;
+        CofR (0.2 0.2 0.0005);
+        liftDir (0 1 0);
+        dragDir (1 0 0);
+        pitchAxis (0 0 1);
+        magUInf 0.2;
+        lRef 0.1;
+        Aref 0.0001;
+        writeControl writeTime;
+    }
+    cfdwPressureProbes
+    {
+        type probes;
+        libs ("libsampling.so");
+        fields (p);
+        writeControl writeTime;
+        probeLocations
+        (
+            (0.15 0.2 0.0005)
+            (0.25 0.2 0.0005)
+        );
+    }
