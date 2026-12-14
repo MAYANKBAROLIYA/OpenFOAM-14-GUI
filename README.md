@@ -1,3 +1,19 @@
+## Development and AI Assistance
+
+This project was developed through an AI-assisted
+engineering software prototyping process.
+
+Most of the application architecture and code
+implementation were generated with AI tools.
+My involvement focused on defining engineering
+requirements and workflows, making design decisions,
+directing iterative development, testing builds,
+investigating issues and reviewing functionality.
+
+This is a development prototype, not a validated
+commercial CFD solver. OpenFOAM Foundation 14
+provides the underlying numerical simulation engine.
+
 # CFD Workbench
 
 **CFD Workbench 0.8.0** is a Windows desktop frontend for preparing, running and reviewing computational-fluid-dynamics cases using **OpenFOAM Foundation 14** through **WSL2 / Ubuntu 24.04**.
